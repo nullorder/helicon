@@ -32,6 +32,10 @@ runek.config.json               runek CLI config (registry URL, install dir)
 vendored: components import `@runek/core` from npm (a normal dependency), so
 `src/runek/core/` no longer exists. Rules:
 
+- **`just update` moves to a new Runek release**: every component and `@runek/core`
+  together, via `npx @runek/cli update`. It merges in local edits and marks any
+  conflicts. `runek.lock.json` records the release each component came from;
+  commit it.
 - **`just vendor` re-pulls everything with `--overwrite`** from the live registry
   (`runek.nullorder.org/r`) via `npx @runek/cli add` — local edits under
   `src/runek/` will be clobbered. Use `just vendor-local` to pull from a local
@@ -40,8 +44,8 @@ vendored: components import `@runek/core` from npm (a normal dependency), so
 - `src/registry.ts` and `src/App.tsx` are owned here; when the upstream catalog
   changes, update `src/registry.ts` (and the `components` list in the `justfile`)
   to match.
-- Bump `@runek/core` like any other dependency (`pnpm update @runek/core`) to
-  pick up runtime, editor, and palette improvements.
+- Don't bump `@runek/core` on its own: component source and core come from the
+  same release, so use `just update`.
 
 ## Commands
 
@@ -55,6 +59,7 @@ just build      # typecheck + production build
 just preview    # preview the production build
 just typecheck  # tsc --noEmit
 just check      # the verification gate (typecheck + build)
+just update     # move components and @runek/core to the newest Runek release
 just vendor     # re-pull Runek component source from the live registry
 just vendor-local  # re-pull from a local ../runek checkout (or a given path)
 just clean      # remove build output + node_modules

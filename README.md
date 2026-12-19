@@ -50,6 +50,7 @@ component source is **copied** under [`src/runek/`](./src/runek) via the
 repo (shadcn-style). To refresh the components:
 
 ```sh
+just update                  # moves components and @runek/core to the newest release
 just vendor                  # pulls from the live registry (runek.nullorder.org/r)
 just vendor-local            # pulls from a local ../runek checkout
 just vendor-local /path/to/runek
