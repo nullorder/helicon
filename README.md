@@ -26,6 +26,7 @@ just dev      # → http://localhost:5173
 ```
 
 **WASD** move · **arrows** look · **Shift** run · **Space** jump · **drag** to look.
+On a phone or tablet, a thumb stick moves and a drag looks.
 The **✎ Edit** toggle switches to an orbit-camera editor: click a component to
 select it, move/rotate with gizmos, add/duplicate/delete nodes, undo with ⌘Z,
 and export the world back to JSON.

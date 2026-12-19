@@ -52,3 +52,22 @@ body,
     sans-serif;
   cursor: pointer;
 }
+
+/* Runek's touch controls sit in the bottom corners while they're up: the stick says what it does,
+   so the key hints go, and the edit button moves up beside the about button. */
+body:has(.runek-touch:not([hidden])) .hint {
+  display: none;
+}
+
+body:has(.runek-touch:not([hidden])) .mode-toggle {
+  top: 1rem;
+  right: 4.5rem;
+  bottom: auto;
+}
+
+/* A phone has no keys to name, even before its first touch brings the controls up. */
+@media (pointer: coarse) {
+  .hint {
+    display: none;
+  }
+}
